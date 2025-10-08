@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Market Shop — Drinks & Foods</title>
-<meta name="description" content="Market shop demo with profile, cart, Telegram checkout, order history and export" />
+<title>WAFFUJUS — Drinks & Foods</title>
+<meta name="description" content="WAFFUJUS shop with profile, cart, Telegram checkout, order history and feedback" />
 <style>
 :root{ --bg:#0b1220; --card:#0f1724; --muted:#9aa4b2; --accent:#ff7a59; --accent-2:#7c3aed; --glass: rgba(255,255,255,0.03); --glass-2: rgba(255,255,255,0.02); }
 *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
@@ -161,8 +161,8 @@ color: #ffc107;
     color: var(--muted);
     transition: all 0.2s ease;
     display: inline-block;
-    line-height: 1; /* Ensure consistent line height */
-    vertical-align: middle; /* Align all stars to the same baseline */
+    line-height: 1;
+    vertical-align: middle;
 }
 
 .rating-star.active, .star:not(.empty) {
@@ -178,28 +178,26 @@ color: #ffc107;
     color: var(--muted);
 }
 
-/* Ensure the rating input container has consistent alignment */
 .rating-input {
     display: flex;
     gap: 4px;
     margin-bottom: 12px;
     justify-content: center;
-    align-items: center; /* This ensures all stars are vertically centered */
-    height: 30px; /* Fixed height for consistent alignment */
+    align-items: center;
+    height: 30px;
 }
 
-/* For the displayed stars in feedback cards */
 .feedback-rating {
     display: flex;
     gap: 2px;
     margin-bottom: 10px;
-    align-items: center; /* Ensure stars are centered in cards too */
-    height: 20px; /* Fixed height for consistent alignment */
+    align-items: center;
+    height: 20px;
 }
 /* Add scrollable functionality to members modal */
 .members-container, .feedback-container {
-max-height: 60vh; /* Limit height to 60% of viewport */
-overflow-y: auto; /* Enable vertical scrolling */
+max-height: 60vh;
+overflow-y: auto;
 margin-bottom: 16px;
 }
 /* Optional: Style the scrollbar for better appearance */
@@ -304,7 +302,7 @@ background: var(--accent-2);
 <div id="membersModal" class="modal" style="display:none">
 <div class="modal-card">
 <h2 style="margin:0 0 10px 0">👥 Our Team</h2>
-<div class="small" style="margin-bottom: 16px">Made to want, With alll you want</div>
+<div class="small" style="margin-bottom: 16px">Made to want, With all you want</div>
 <div class="members-container">
 <div class="member-grid" id="memberList">
 <!-- Team members will be populated here -->
@@ -352,9 +350,14 @@ background: var(--accent-2);
 
 <script>
 // ---------- CONFIG (USER) ----------
-const TELEGRAM_TOKEN = '8401966943:AAGPOrgidI0FUMLhJ5gFRyFecwK3x3u-_1E';
-const TELEGRAM_CHAT_ID = '6064653643';
-const SHOP_BASE = 'https://renz2451.github.io/MARKET-SHOP-BY-RENZ/';
+const TELEGRAM_TOKEN = '8154712845:AAGVPeNcrhjAOxU9SBFJ-Jy7gTZHRyvIYL0';
+// Multiple Telegram users support
+const TELEGRAM_USERS = [
+    { id: '6064653643', name: 'Primary Admin' },
+    { id: '7745704005', name: 'Secondary Admin' },
+    { id: '5682792112', name: 'Third Admin' }
+];
+const SHOP_BASE = 'https://renz2451.github.io/WAFFUS-SHOP/';
 
 // ------------------------------------
 
@@ -392,49 +395,49 @@ const TEAM_MEMBERS = [
 id: 1,
 name: "Gian Carlo Estayo",
 position: "General Manager",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/sarah.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_A7DFC4BF-A8E6-4C36-915C-6DA234699F3A.jpeg",
 facebook: "https://facebook.com/renz.lozada"
 },
 {
 id: 2,
 name: "Rhens Dianne Nool",
 position: "Production Head",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/jemimah.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_3FD9B220-EBE3-43F1-B985-83481194ED90.jpeg",
 facebook: "https://facebook.com/maria.santos"
 },
 {
 id: 3,
 name: "Lucky Granado",
 position: "Production Head",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/jea.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_B2C4D5A0-86C0-490A-818A-8188000A7DF9.jpeg",
 facebook: "https://facebook.com/juan.delacruz"
 },
 {
 id: 4,
 name: "Kyle Andrem Sicat",
 position: "Marketing Head",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/kian.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_9C1D5384-4A74-4FE1-8F4C-FFC80243EB37.jpeg",
 facebook: "https://facebook.com/sophia.rodriguez"
 },
 {
 id: 5,
 name: "Krystal Gagarin",
 position: "Finance Head",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/marinelle.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_FA043003-9292-4A0B-937F-D5204BF7BCD0.jpeg",
 facebook: "https://facebook.com/sophia.rodriguez"
 },
 {
 id: 6,
 name: "Timothy Peralta",
 position: "Supply and Inventory",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/daniel.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_839A20F0-D67A-4029-A683-225383053BE3.jpeg",
 facebook: "https://facebook.com/sophia.rodriguez"
 },
 {
 id: 7,
 name: "Ero Magno",
 position: "Costumer Service",
-photo: "https://raw.githubusercontent.com/renz2451/MARKET-SHOP-BY-RENZ/refs/heads/main/Products/Logo/hayden.jpeg",
+photo: "https://raw.githubusercontent.com/renz2451/WAFFUS-SHOP/refs/heads/main/Images/Members/Messenger_creation_88783882-A111-44E1-91D1-7AA525C16B80.jpeg",
 facebook: "https://facebook.com/sophia.rodriguez"
 }
 ];
@@ -445,7 +448,7 @@ const LS_PROFILE = 'market_profile_v2';
 const LS_PROFILE_EDITS = 'market_profile_edits_v2';
 const LS_ORDERS = 'market_orders_v2';
 const LS_ORDER_SEQ = 'market_order_seq_v2';
-const LS_FEEDBACK = 'market_feedback_v2'; // New storage key for feedback
+const LS_FEEDBACK = 'market_feedback_v2';
 
 // state
 let cart = JSON.parse(localStorage.getItem(LS_CART) || '[]');
@@ -453,7 +456,7 @@ let profile = JSON.parse(localStorage.getItem(LS_PROFILE) || 'null');
 let profileEdits = Number(localStorage.getItem(LS_PROFILE_EDITS) || 0);
 let orders = JSON.parse(localStorage.getItem(LS_ORDERS) || '[]');
 let orderSeq = JSON.parse(localStorage.getItem(LS_ORDER_SEQ) || '{}');
-let feedbacks = JSON.parse(localStorage.getItem(LS_FEEDBACK) || '[]'); // New feedback state
+let feedbacks = JSON.parse(localStorage.getItem(LS_FEEDBACK) || '[]');
 let activeCategory = 'drinks';
 
 // dom refs
@@ -468,7 +471,7 @@ const detailArea = document.getElementById('detailArea');
 const profileModal = document.getElementById('profileModal');
 const historyModal = document.getElementById('historyModal');
 const membersModal = document.getElementById('membersModal');
-const feedbackModal = document.getElementById('feedbackModal'); // New feedback modal
+const feedbackModal = document.getElementById('feedbackModal');
 
 // ---------- Populate grade & section dropdowns ----------
 const gradeSelect = document.getElementById('grade');
@@ -495,7 +498,7 @@ gradeSelect.appendChild(opt);
 // Update sections when grade changes
 gradeSelect.addEventListener('change', () => {
 const selectedGrade = gradeSelect.value;
-sectionSelect.innerHTML = ''; // Clear previous sections
+sectionSelect.innerHTML = '';
 if (gradeSections[selectedGrade]) {
 gradeSections[selectedGrade].forEach(s => {
 let opt = document.createElement('option');
@@ -517,7 +520,6 @@ if (order) {
 order.status = 'CANCEL';
 order.cancelReason = 'Cancelled by user';
 localStorage.setItem(LS_ORDERS, JSON.stringify(orders));
-// Send Telegram notification about cancellation
 sendCancellationNotice(order);
 renderHistory();
 alert('Order cancelled');
@@ -539,25 +541,6 @@ message += `- ${it.title} x${it.qty} = ₱${(it.price * it.qty).toFixed(2)}\n`;
 message += `💰 Original Total: ₱${order.total.toFixed(2)}\n`;
 message += `🔰 Reason: Cancelled by customer via website`;
 
-// Send to Telegram
-sendTelegramMessage(message);
-}
-
-function sendAdminCancellationNotice(order, reason) {
-const name = `${order.profile.last}, ${order.profile.first}${order.profile.middle ? ' ' + order.profile.middle : ''}`;
-const time = formatPHDate(new Date());
-let message = `🚫 ADMIN CANCELLATION\n`;
-message += `📋 Order ID: ${order.id}\n`;
-message += `👤 Customer: ${name}\n`;
-message += `🎓 Grade/Section: ${order.profile.grade} - ${order.profile.section}\n`;
-message += `🕒 Cancellation Time: ${time} (GMT+8)\n`;
-message += `📦 Items (${order.items.length}):\n`;
-order.items.forEach(it => {
-message += `- ${it.title} x${it.qty} = ₱${(it.price * it.qty).toFixed(2)}\n`;
-});
-message += `💰 Original Total: ₱${order.total.toFixed(2)}\n`;
-message += `📝 Reason: ${reason || 'No reason provided'}\n`;
-message += `👨‍💼 Action: Cancelled by admin via Telegram`;
 sendTelegramMessage(message);
 }
 
@@ -833,6 +816,11 @@ console.warn('Telegram updates check failed:', error);
 
 function handleTelegramMessage(msg) {
 const text = msg.text.toUpperCase().trim();
+// Check if message comes from any authorized user
+const isAuthorizedUser = TELEGRAM_USERS.some(user => user.id == msg.chat.id);
+    
+if (!isAuthorizedUser) return; // Ignore messages from unauthorized users
+
 // Updated regex to match new order ID format: ORD-<initials>-<sequence>-<timestamp>
 const orderIds = Array.from(text.matchAll(/ORD-[A-Z]{2}-\d+-\d+/g)).map(m => m[0]);
 
@@ -904,13 +892,17 @@ default: return code;
 
 async function sendTelegramMessage(text) {
 try {
+for (const user of TELEGRAM_USERS) {
 await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text, parse_mode: 'HTML' })
+body: JSON.stringify({ chat_id: user.id, text, parse_mode: 'HTML' })
 });
+// Small delay between messages to avoid rate limiting
+await new Promise(resolve => setTimeout(resolve, 200));
+}
 } catch (error) {
-console.warn('Failed to send Telegram message:', error);
+console.warn('Failed to send Telegram message to some users:', error);
 }
 }
 
@@ -929,7 +921,7 @@ order.items.forEach(it => {
 message += `- ${it.title} x${it.qty} = ₱${(it.price * it.qty).toFixed(2)}\n`;
 });
 message += `\n💰 Total: ₱${order.total.toFixed(2)}\n\n`;
-message += `🔗 <a href="${SHOP_BASE}">GARDEN OF EAT'N</a>`;
+message += `🔗 <a href="${SHOP_BASE}">WAFFUJUS</a>`;
 
 // Send all product images first
 if (order.items && order.items.length > 0) {
@@ -939,16 +931,21 @@ try {
 const caption = i === 0 ? 
 `🛒 New Order: ${order.id}\n👤 ${name} • ${order.profile.grade}-${order.profile.section}` :
 `${item.title} x${item.qty}`;
+            
+// Send images to all users
+for (const user of TELEGRAM_USERS) {
 await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto`, {
 method: 'POST', 
 headers: { 'Content-Type': 'application/json' },
 body: JSON.stringify({ 
-chat_id: TELEGRAM_CHAT_ID, 
+chat_id: user.id, 
 photo: item.img, 
 caption: caption,
 parse_mode: 'HTML'
 })
 });
+await new Promise(resolve => setTimeout(resolve, 200));
+}
 
 // Small delay between images to avoid rate limiting
 if (i < order.items.length - 1) {
@@ -956,53 +953,39 @@ await new Promise(resolve => setTimeout(resolve, 500));
 }
 } catch (e) { 
 console.warn(`Failed to send image for ${item.title}`, e);
-// Continue with next image
 }
 }
 
-// Then send the detailed summary message
+// Then send the detailed summary message to all users
+for (const user of TELEGRAM_USERS) {
 await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
 method: 'POST', 
 headers: { 'Content-Type': 'application/json' },
 body: JSON.stringify({ 
-chat_id: TELEGRAM_CHAT_ID, 
+chat_id: user.id, 
 text: message, 
 parse_mode: 'HTML',
 disable_web_page_preview: true 
 })
 });
+await new Promise(resolve => setTimeout(resolve, 200));
+}
 } else {
-// No items, send text only
+// No items, send text only to all users
+for (const user of TELEGRAM_USERS) {
 await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
 method: 'POST', 
 headers: { 'Content-Type': 'application/json' },
 body: JSON.stringify({ 
-chat_id: TELEGRAM_CHAT_ID, 
+chat_id: user.id, 
 text: message, 
 parse_mode: 'HTML',
 disable_web_page_preview: true 
 })
 });
+await new Promise(resolve => setTimeout(resolve, 200));
 }
 }
-
-function emojiFor(title) { 
-// simple mapping
-const t = title.toLowerCase(); 
-if (t.includes('waffle') || t.includes('cake') || t.includes('ice cream')) return '🥞'; 
-if (t.includes('burger') || t.includes('beef')) return '🍔'; 
-if (t.includes('coffee') || t.includes('iced')) return '🥤'; 
-if (t.includes('fries')) return '🍟'; 
-return '📦'; 
-}
-
-function escapeHtml(s) { 
-if (!s) return ''; 
-return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); 
-}
-
-function slugify(s) { 
-return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); 
 }
 
 // ---------- CHECKOUT FLOW ----------
@@ -1290,25 +1273,29 @@ async function sendFeedbackToTelegram(feedback) {
     message += `⭐ Rating: ${feedback.rating}/5\n`;
     message += `📝 Comment: ${feedback.comment}\n`;
     message += `🕒 Date/Time: ${time} (GMT+8)\n`;
-    message += `🔗 <a href="${SHOP_BASE}">GARDEN OF EAT'N</a>`;
+    message += `🔗 <a href="${SHOP_BASE}">WAFFUJUS</a>`;
 
     try {
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                chat_id: TELEGRAM_CHAT_ID, 
-                text: message, 
-                parse_mode: 'HTML',
-                disable_web_page_preview: true 
-            })
-        });
+        // Send to all users
+        for (const user of TELEGRAM_USERS) {
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    chat_id: user.id, 
+                    text: message, 
+                    parse_mode: 'HTML',
+                    disable_web_page_preview: true 
+                })
+            });
+            await new Promise(resolve => setTimeout(resolve, 200));
+        }
     } catch (error) {
         console.warn('Failed to send feedback to Telegram:', error);
     }
 }
+
 // ---------- MEMBERSHIP FUNCTIONS ----------
-// Function to render team members
 function renderTeamMembers() {
 const memberList = document.getElementById('memberList');
 memberList.innerHTML = '';
